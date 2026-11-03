@@ -1,0 +1,78 @@
+/* ============================================
+   Board Component — Premium Grid
+   ============================================ */
+
+.board-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  touch-action: none;
+}
+
+.board {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  position: relative;
+}
+
+.board-cell {
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  transition: background var(--transition-fast);
+}
+
+.board-cell.cell-highlight {
+  background: rgba(124, 92, 255, 0.1);
+  border-color: rgba(124, 92, 255, 0.2);
+}
+
+.board-tiles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Particle overlay canvas */
+.board-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Freeze overlay ── */
+.board-freeze-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 212, 255, 0.08) 100%);
+  border: 2px solid rgba(0, 212, 255, 0.15);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── Destroyer mode overlay ── */
+.board-destroyer-mode .board-cell {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.board-destroyer-mode .board-cell:hover {
+  background: rgba(255, 71, 87, 0.2);
+  border-color: rgba(255, 71, 87, 0.4);
+}

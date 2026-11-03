@@ -1,0 +1,167 @@
+/* ============================================
+   Tile Component — Unique Hexagonal/Rounded Design
+   ============================================ */
+
+.tile-container {
+  position: absolute;
+  transition: top 150ms ease, left 150ms ease;
+  z-index: 2;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-weight: 900;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Value-based backgrounds ── */
+.tile[data-value="2"] {
+  background: var(--tile-2-bg);
+  color: var(--tile-2-text);
+  box-shadow: 0 0 20px var(--tile-2-glow), inset 0 1px 0 rgba(255,255,255,0.05);
+  font-size: 1.8rem;
+}
+
+.tile[data-value="4"] {
+  background: var(--tile-4-bg);
+  color: var(--tile-4-text);
+  box-shadow: 0 0 20px var(--tile-4-glow), inset 0 1px 0 rgba(255,255,255,0.05);
+  font-size: 1.8rem;
+}
+
+.tile[data-value="8"] {
+  background: var(--tile-8-bg);
+  color: var(--tile-8-text);
+  box-shadow: 0 0 25px var(--tile-8-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+  font-size: 1.8rem;
+}
+
+.tile[data-value="16"] {
+  background: var(--tile-16-bg);
+  color: var(--tile-16-text);
+  box-shadow: 0 0 25px var(--tile-16-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+  font-size: 1.6rem;
+}
+
+.tile[data-value="32"] {
+  background: var(--tile-32-bg);
+  color: var(--tile-32-text);
+  box-shadow: 0 0 30px var(--tile-32-glow), inset 0 1px 0 rgba(255,255,255,0.1);
+  font-size: 1.6rem;
+}
+
+.tile[data-value="64"] {
+  background: var(--tile-64-bg);
+  color: var(--tile-64-text);
+  box-shadow: 0 0 30px var(--tile-64-glow), inset 0 1px 0 rgba(255,255,255,0.1);
+  font-size: 1.6rem;
+}
+
+.tile[data-value="128"] {
+  background: var(--tile-128-bg);
+  color: var(--tile-128-text);
+  box-shadow: 0 0 35px var(--tile-128-glow), inset 0 1px 0 rgba(255,255,255,0.12);
+  font-size: 1.4rem;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.tile[data-value="256"] {
+  background: var(--tile-256-bg);
+  color: var(--tile-256-text);
+  box-shadow: 0 0 35px var(--tile-256-glow), inset 0 1px 0 rgba(255,255,255,0.12);
+  font-size: 1.4rem;
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+.tile[data-value="512"] {
+  background: var(--tile-512-bg);
+  color: var(--tile-512-text);
+  box-shadow: 0 0 40px var(--tile-512-glow), inset 0 1px 0 rgba(255,255,255,0.15);
+  font-size: 1.4rem;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.tile[data-value="1024"] {
+  background: var(--tile-1024-bg);
+  color: var(--tile-1024-text);
+  box-shadow: 0 0 50px var(--tile-1024-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+  font-size: 1.1rem;
+  animation: breathe 1.5s ease-in-out infinite;
+}
+
+.tile[data-value="2048"] {
+  background: var(--tile-2048-bg);
+  background-size: 200% 200%;
+  color: var(--tile-2048-text);
+  box-shadow: 0 0 60px var(--tile-2048-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+  font-size: 1.1rem;
+  animation: rotateGlow 3s linear infinite, breathe 1.2s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+.tile[data-value="super"] {
+  background: var(--tile-super-bg);
+  background-size: 300% 300%;
+  color: var(--tile-super-text);
+  box-shadow: 0 0 80px rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+  animation: rotateGlow 2s linear infinite, breathe 1s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,1);
+}
+
+/* ── Inner glow overlay ── */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Ring accent for high values ── */
+.tile-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-md) + 2px);
+  border: 2px solid transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tile[data-value="128"] .tile-ring,
+.tile[data-value="256"] .tile-ring {
+  opacity: 1;
+  border-color: rgba(255, 110, 249, 0.3);
+}
+
+.tile[data-value="512"] .tile-ring,
+.tile[data-value="1024"] .tile-ring {
+  opacity: 1;
+  border-color: rgba(124, 92, 255, 0.4);
+}
+
+.tile[data-value="2048"] .tile-ring,
+.tile[data-value="super"] .tile-ring {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* ── Animations ── */
+.tile-new {
+  animation: popIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.tile-merged {
+  animation: slideMerge 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
